@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Imunologia Médica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .correct {
+            background-color: #d1fae5; /* green-100 */
+            border-color: #10b981; /* green-500 */
+        }
+        .incorrect {
+            background-color: #fee2e2; /* red-100 */
+            border-color: #ef4444; /* red-500 */
+        }
+        .feedback-title {
+            font-weight: 600;
+            color: #1f2937; /* gray-800 */
+        }
+        .feedback-correct {
+            color: #059669; /* green-700 */
+        }
+        .feedback-incorrect {
+            color: #b91c1c; /* red-800 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-800">Quiz Interativo de Imunologia</h1>
+            <p class="text-gray-600 mt-2 text-base md:text-lg">Nível Superior de Medicina: Parasitoses e COVID-19</p>
+        </header>
+
+        <main id="quiz-container" class="max-w-4xl mx-auto">
+            <!-- As questões serão injetadas aqui pelo JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12">
+            <p class="text-gray-500">Quiz gerado com base no material fornecido.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const quizData = [
+                // Bloco 1: Imunologia das Parasitoses
+                {
+                    id: 'q1',
+                    question: "Considerando a resposta imune a diferentes agentes parasitários, conforme descrito no material, um paciente com uma infecção por helmintos, como o causador da Larva Migrans Cutânea, e outro com leishmaniose cutânea que evolui para a cura, apresentam perfis imunológicos distintos e predominantes. A combinação que melhor descreve a resposta imune efetiva contra o helminto e a resposta que leva à cura da leishmaniose é, respectivamente:",
+                    options: {
+                        a: "Resposta Th1, com ativação de macrófagos para o helminto; e resposta Th2, com produção de IgE e ativação de eosinófilos para a leishmaniose.",
+                        b: "Resposta Th2, com produção de IL-4, IL-5 e IL-13 para o helminto; e resposta Th1, com ativação de macrófagos para a leishmaniose.",
+                        c: "Resposta Th17, com recrutamento de neutrófilos para ambos os casos, sendo a principal via de controle parasitário.",
+                        d: "Ausência de resposta adaptativa para o helminto, resultando em dano tecidual; e uma resposta Th1 exacerbada para a leishmaniose, causando a úlcera."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. Esta alternativa inverte os papéis. A resposta Th1 é crucial para patógenos intracelulares como a Leishmania, não para helmintos. A resposta Th2 é a clássica contra helmintos.",
+                        b: "Correto. A resposta imune contra helmintos (grandes demais para serem fagocitados) é classicamente mediada por Th2, resultando em produção de IgE e ativação de eosinófilos. Para a leishmaniose, um protozoário intracelular, a cura depende da ativação de macrófagos pela via Th1 para destruir o patógeno.",
+                        c: "Incorreto. A resposta Th17, embora importante em infecções fúngicas e bacterianas de mucosa, não é a principal via de controle para helmintos ou para a cura da leishmaniose. As respostas primordiais são Th2 e Th1, respectivamente.",
+                        d: "Incorreto. Existe uma forte resposta adaptativa (Th2) contra o helminto, que é a causa dos sintomas. Na leishmaniose, uma resposta Th1 efetiva leva à cura com cicatrização, não sendo necessariamente a causa da úlcera crônica (que estaria mais associada a uma resposta Th1 ineficaz ou a uma resposta Th2)."
+                    }
+                },
+                {
+                    id: 'q2',
+                    question: "No caso clínico do paciente com pênfigo em uso de altas doses de corticoide que desenvolveu síndrome de hiperinfecção por *Strongyloides stercoralis*, a falha no controle do parasita está diretamente relacionada à ação imunossupressora do medicamento. O principal mecanismo afetado que permitiu a disseminação maciça das larvas foi:",
+                    options: {
+                        a: "A inibição da ativação de macrófagos pela via Th1, impedindo a fagocitose das larvas nos tecidos.",
+                        b: "A supressão da resposta mediada por Th2, resultando na diminuição da produção de IgE e na deficiente ativação de eosinófilos e mastócitos.",
+                        c: "O bloqueio da apresentação de antígenos por células dendríticas, o que impediu a ativação inicial de qualquer linfócito T.",
+                        d: "A indução de uma resposta Th17 anômala, que, embora inflamatória, é ineficaz contra o *Strongyloides* e consome os precursores de linfócitos Th2."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. A resposta Th1 e a ativação de macrófagos são mais relevantes para patógenos intracelulares. O controle do *Strongyloides*, um helminto, depende primariamente da resposta Th2.",
+                        b: "Correto. O controle da estrongiloidíase é classicamente mediado por uma resposta Th2, que ativa eosinófilos e mastócitos. Corticoides em altas doses são potentes supressores dessa via, o que permite a autoinfecção e a multiplicação descontrolada do parasita, levando à síndrome de hiperinfecção.",
+                        c: "Incorreto. Embora corticoides possam ter algum efeito sobre as células apresentadoras de antígenos, sua ação mais marcante neste contexto é a supressão da resposta efetora Th2 já estabelecida.",
+                        d: "Incorreto. Não há evidências de que corticoides induzam uma resposta Th17 anômala nesse cenário. O mecanismo principal é a supressão direta da via Th2/eosinofílica."
+                    }
+                },
+                {
+                    id: 'q3',
+                    question: "A manifestação clínica da Larva Migrans Cutânea, caracterizada por lesões eritematosas e prurido intenso, é um exemplo clássico de como a resposta imune pode ser a principal causa da patologia, e não o parasita em si. Qual dos seguintes eventos imunológicos é o principal responsável por essa sintomatologia exuberante?",
+                    options: {
+                        a: "A ativação de linfócitos TCD8+ citotóxicos que tentam, sem sucesso, destruir as larvas na epiderme, causando dano tecidual.",
+                        b: "Uma resposta Th1 descontrolada, com alta produção de IFN-γ, que ativa macrófagos e gera uma inflamação crônica no trajeto da larva.",
+                        c: "A produção de anticorpos da classe IgG que opsonizam a larva e ativam o sistema complemento pela via clássica, gerando anafilatoxinas.",
+                        d: "A ativação de linfócitos Th2 que produzem citocinas como IL-4 e IL-13, induzindo a produção de IgE que se liga a mastócitos, os quais degranulam e liberam mediadores do prurido e inflamação."
+                    },
+                    correct: "d",
+                    feedback: {
+                        a: "Incorreto. Linfócitos TCD8+ são especializados em destruir células infectadas por vírus ou patógenos intracelulares, não sendo eficazes ou a principal resposta contra um helminto extracelular na pele.",
+                        b: "Incorreto. A resposta a helmintos é classicamente Th2. Uma resposta Th1 seria inadequada e não explica a característica principal do quadro: o prurido intenso mediado por IgE e mastócitos.",
+                        c: "Incorreto. Embora o complemento possa ser ativado, a sintomatologia de prurido intenso é mais diretamente explicada pela degranulação de mastócitos sensibilizados por IgE, um marco da resposta Th2.",
+                        d: "Correto. O texto afirma que os sintomas são consequência da resposta imune exuberante Th2. Esta via leva à produção de IgE, que se liga a mastócitos na pele. O contato com antígenos da larva causa a degranulação desses mastócitos, liberando histamina e outros mediadores que causam vasodilatação (eritema) e prurido intenso."
+                    }
+                },
+                // Adicione os outros objetos de questão aqui...
+                 {
+                    id: 'q4',
+                    question: "A leishmaniose cutânea apresenta um espectro de manifestações clínicas que dependem crucialmente do tipo de resposta imune montada pelo hospedeiro. Um agricultor que desenvolve uma úlcera crônica, com falha na cicatrização, provavelmente apresenta um desfecho associado a:",
+                    options: {
+                        a: "Uma predominância da resposta Th1, que, apesar de ativar macrófagos, causa dano tecidual excessivo e impede a cura.",
+                        b: "Uma falha na ativação da imunidade inata, com macrófagos incapazes de fagocitar o parasita, permitindo sua replicação extracelular.",
+                        c: "Uma predominância da resposta Th2, que falha em ativar adequadamente os macrófagos para a destruição do patógeno intracelular.",
+                        d: "Uma resposta imune exclusivamente humoral, com altos títulos de anticorpos que não conseguem acessar o parasita no interior dos macrófagos."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. Embora uma resposta Th1 excessiva possa causar dano tecidual, a cura da leishmaniose depende da resposta Th1. A falha na cicatrização e a cronicidade da lesão estão associadas à ausência ou ineficácia dessa resposta.",
+                        b: "Incorreto. Os macrófagos fagocitam o parasita, mas o problema reside na sua incapacidade de destruí-lo após a fagocitose. O parasita se replica dentro do macrófago.",
+                        c: "Correto. A evolução para a doença crônica na leishmaniose está associada a uma polarização da resposta imune para o perfil Th2. As citocinas Th2 (como IL-4 e IL-10) inibem a ativação de macrófagos, permitindo que a Leishmania sobreviva e se multiplique dentro deles, perpetuando a infecção e a lesão.",
+                        d: "Incorreto. Embora a resposta humoral (Th2 dependente) esteja presente e seja ineficaz, a causa primária da falha é a ausência de uma resposta celular (Th1) adequada para ativar os macrófagos."
+                    }
+                },
+                {
+                    id: 'q5',
+                    question: "Analisando os três casos parasitários (Larva Migrans, Estrongiloidíase e Leishmaniose), é possível extrair uma conclusão sobre a dualidade da resposta imune. Qual alternativa melhor sintetiza essa relação?",
+                    options: {
+                        a: "A resposta imune é sempre protetora, e a gravidade da doença depende apenas da carga infectante do parasita.",
+                        b: "A ausência total de resposta imune, como na imunossupressão, é a única causa de doença grave, enquanto respostas ativas sempre levam à cura.",
+                        c: "A resposta imune pode tanto ser a causa dos sintomas (excesso de resposta na Larva Migrans) quanto sua ausência pode levar à doença grave (estrongiloidíase), e o tipo de resposta (Th1 vs. Th2) pode determinar a cura ou cronicidade (leishmaniose).",
+                        d: "Doenças parasitárias são primariamente controladas pela imunidade inata, e as manifestações clínicas são reflexo de falhas genéticas exclusivas nesse braço do sistema imune."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. Como visto na Larva Migrans, a própria resposta imune pode ser a causa da patologia (dano), não sendo sempre protetora.",
+                        b: "Incorreto. Esta é uma simplificação excessiva. Respostas ativas, se inadequadas (como Th2 na leishmaniose), podem levar à cronicidade da doença, e não à cura.",
+                        c: "Correto. Esta alternativa resume perfeitamente a conclusão central do material: a resposta imune é uma 'faca de dois gumes'. Na Larva Migrans, o excesso de resposta Th2 causa a doença. Na estrongiloidíase, a ausência dessa resposta (imunossupressão) causa a hiperinfecção. Na leishmaniose, o tipo de resposta (Th1 ou Th2) dita o resultado clínico.",
+                        d: "Incorreto. A imunidade adaptativa (linfócitos T e B) é absolutamente crucial para o controle e a memória em infecções parasitárias, como demonstrado pelos diferentes perfis Th1/Th2."
+                    }
+                },
+                // Bloco 2: Caso Clínico - Paciente com SIDA
+                {
+                    id: 'q6',
+                    question: "A paciente de 63 anos, HIV+ com má adesão ao tratamento e contagem de CD4 de 84 células/mm³, desenvolveu neurotoxoplasmose. A falha primária na resposta imune que permitiu a reativação do *Toxoplasma gondii* e sua manifestação no SNC foi:",
+                    options: {
+                        a: "A incapacidade dos linfócitos B de produzir anticorpos neutralizantes devido à ausência de ajuda dos linfócitos Th2.",
+                        b: "A depleção severa de linfócitos TCD4+, que são essenciais para a ativação e manutenção da resposta Th1, responsável por ativar macrófagos e linfócitos TCD8+ para controlar o parasita intracelular.",
+                        c: "A falha na resposta mediada por eosinófilos e IgE, que normalmente controlam infecções por protozoários.",
+                        d: "A disfunção das barreiras físicas, como a pele e mucosas, que permitiu uma nova infecção pelo *Toxoplasma gondii* diretamente no sistema nervoso."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. O controle do *Toxoplasma* é primariamente celular (Th1), não humoral. Anticorpos têm um papel secundário no controle de um parasita intracelular já estabelecido.",
+                        b: "Correto. O *Toxoplasma gondii* é um parasita intracelular mantido sob controle por uma resposta imune celular mediada por Th1. Os linfócitos TCD4+ são os maestros dessa resposta, ativando macrófagos e TCD8+. A infecção por HIV destrói os linfócitos TCD4+, levando à perda desse controle e permitindo a reativação de infecções latentes, como a toxoplasmose.",
+                        c: "Incorreto. A resposta com eosinófilos e IgE (perfil Th2) é característica de infecções por helmintos, não sendo o principal mecanismo de controle para o protozoário intracelular *Toxoplasma*.",
+                        d: "Incorreto. A neurotoxoplasmose em pacientes com SIDA é quase sempre resultado da reativação de uma infecção latente pré-existente, e não de uma nova infecção, devido à falha da vigilância imunológica."
+                    }
+                },
+                {
+                    id: 'q7',
+                    question: "A presença de placas esbranquiçadas em mucosa oral (candidíase) no exame físico da paciente está diretamente ligada à sua condição de imunossupressão. Qual perfil de resposta imune, crucial para o controle de *Candida sp.* em mucosas, encontra-se deficiente nesta paciente?",
+                    options: {
+                        a: "Resposta Th2, pois a produção de IgA secretora é o principal mecanismo de defesa contra fungos em superfícies mucosas.",
+                        b: "Resposta mediada por células NK, que são as primeiras a combater a infecção fúngica, mas estão esgotadas pela infecção por HIV.",
+                        c: "Resposta Th17 e Th1, essenciais para o recrutamento de neutrófilos e ativação de fagócitos, respectivamente, além da integridade da barreira física comprometida.",
+                        d: "Resposta de linfócitos T gama-delta, que são específicos para o reconhecimento de antígenos fúngicos e não dependem de células TCD4+."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. Embora a IgA tenha um papel na imunidade de mucosas, a defesa principal contra infecções fúngicas como a candidíase é celular, mediada principalmente por Th17 e Th1.",
+                        b: "Incorreto. Células NK têm um papel, mas a resposta adaptativa, especialmente Th17, é considerada a mais importante para o controle da *Candida* em mucosas.",
+                        c: "Correto. O controle da candidíase mucocutânea depende criticamente da resposta Th17, que recruta neutrófilos para o local, e da resposta Th1, que ativa macrófagos. Ambas as linhagens de linfócitos T auxiliares dependem dos linfócitos TCD4+, que estão severamente depletados na paciente, explicando a infecção oportunista.",
+                        d: "Incorreto. A função dos linfócitos T gama-delta também pode ser afetada indiretamente pela desregulação imune causada pelo HIV, e não são considerados a principal linha de defesa em detrimento das respostas Th1/Th17."
+                    }
+                },
+                {
+                    id: 'q8',
+                    question: "O diagnóstico de cistoisosporíase foi sugerido pelo quadro de diarreia aquosa crônica e pela identificação de oocistos nas fezes. Sendo a *Cystoisospora belli* um parasita intracelular, a sua patogênese em um paciente com SIDA é análoga à da neurotoxoplasmose, baseando-se em:",
+                    options: {
+                        a: "Uma falha na produção de IgA intestinal, permitindo que o parasita adira e invada os enterócitos sem resistência.",
+                        b: "Uma falha na resposta Th1, que impede a ativação de mecanismos celulares eficazes para a eliminação de patógenos que residem dentro das células do hospedeiro.",
+                        c: "A ativação de uma resposta Th2 inadequada, que promove um ambiente tolerogênico no intestino e favorece a replicação do parasita.",
+                        d: "A translocação bacteriana secundária à infecção viral, que causa uma inflamação local e esgota os nutrientes, facilitando a infecção pelo protozoário."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. A defesa contra parasitas intracelulares é predominantemente celular. A imunidade humoral (IgA) teria um papel mais limitado uma vez que a infecção está estabelecida dentro das células.",
+                        b: "Correto. Assim como o *Toxoplasma*, a *Cystoisospora* é um parasita intracelular cujo controle depende de uma resposta imune celular do tipo Th1. Em pacientes com SIDA e depleção de TCD4+, essa resposta é ineficaz, permitindo a replicação descontrolada do parasita nos enterócitos e causando a diarreia crônica.",
+                        c: "Incorreto. A ativação de uma resposta Th2 seria uma consequência da falha Th1, e não a causa primária da patogênese. O problema central é a ausência da resposta celular efetiva (Th1).",
+                        d: "Incorreto. Embora a translocação bacteriana possa ocorrer na SIDA, a patogênese da cistoisosporíase está diretamente ligada à incapacidade de controlar o próprio parasita devido à imunodeficiência celular."
+                    }
+                },
+                {
+                    id: 'q9',
+                    question: "A paciente possuía história de leishmaniose cutânea tratada há mais de 15 anos e apresentava uma lesão ulcerada em asa de nariz. Considerando seu estado imunológico atual (CD4 = 84 células/mm³), o diagnóstico mais provável para essa nova lesão e o achado anatomopatológico esperado são:",
+                    options: {
+                        a: "Carcinoma espinocelular induzido por inflamação crônica; achado de células neoplásicas atípicas.",
+                        b: "Reativação de leishmaniose na forma cutaneomucosa; achado de formas amastigotas no interior de macrófagos na biópsia.",
+                        c: "Infecção secundária por *Staphylococcus aureus*; achado de colônias bacterianas e infiltrado neutrofílico intenso.",
+                        d: "Sarcoma de Kaposi, uma neoplasia comum em pacientes com SIDA; achado de proliferação vascular e células fusiformes."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. Embora possível, o histórico de leishmaniose e a imunossupressão severa tornam a reativação da doença uma hipótese muito mais provável e específica para a situação.",
+                        b: "Correto. O controle da leishmaniose depende de uma resposta Th1 robusta. Em um estado de imunossupressão severa pela SIDA, a reativação da infecção latente é uma complicação conhecida. A lesão em mucosa nasal é característica da forma cutaneomucosa. A biópsia confirmaria o diagnóstico ao revelar as formas amastigotas do parasita dentro dos macrófagos.",
+                        c: "Incorreto. Uma infecção bacteriana secundária é possível, mas a lesão ulcerada em um paciente com histórico de leishmaniose é altamente sugestiva de reativação.",
+                        d: "Incorreto. O Sarcoma de Kaposi é uma possibilidade em pacientes com SIDA, mas geralmente se apresenta como lesões violáceas, e o histórico da paciente aponta fortemente para a leishmaniose."
+                    }
+                },
+                {
+                    id: 'q10',
+                    question: "A abordagem terapêutica para a paciente incluiu Sulfadiazina + Pirimetamina, Sulfametoxazol + Trimetoprima e Fluconazol. Além disso, foi iniciada dexametasona. A justificativa para o uso do corticosteroide (dexametasona) neste cenário específico é:",
+                    options: {
+                        a: "Tratar a inflamação sistêmica causada pela SIDA, potencializando o efeito das outras drogas.",
+                        b: "Atuar como profilaxia para a síndrome de hiperinfecção por *Strongyloides*, comum nesses pacientes.",
+                        c: "Controlar o edema perilesional importante na neurotoxoplasmose, reduzindo o efeito de massa e o risco de herniação cerebral.",
+                        d: "Inibir a resposta Th2 para favorecer uma resposta Th1 contra os múltiplos patógenos oportunistas."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. O uso de corticosteroide em um paciente já imunossuprimido não é para tratar a inflamação sistêmica geral, mas sim para uma indicação muito específica e localizada.",
+                        b: "Incorreto. O uso de corticosteroide é um fator de risco para a hiperinfecção por *Strongyloides*, não uma profilaxia. Na verdade, seu uso exige ainda mais atenção para esse risco.",
+                        c: "Correto. O texto especifica que foi iniciada dexametasona devido ao 'edema perilesional importante'. Na neurotoxoplasmose, as lesões podem causar um edema cerebral significativo, com risco de hipertensão intracraniana e herniação. O corticoide é usado para reduzir essa resposta inflamatória local e seus efeitos de massa.",
+                        d: "Incorreto. Embora corticoides possam modular a resposta imune, seu uso aqui não tem o objetivo de favorecer a resposta Th1. O objetivo é puramente anti-inflamatório para controlar o edema cerebral."
+                    }
+                },
+                // Bloco 3: Imunopatogênese da COVID-19
+                {
+                    id: 'q11',
+                    question: "O SARS-CoV-2 utiliza a enzima conversora de angiotensina 2 (ECA2) como principal receptor para entrar nas células humanas. A interação do vírus com a ECA2 não só permite a infecção, mas também desregula o sistema renina-angiotensina. A consequência fisiopatológica direta dessa desregulação é:",
+                    options: {
+                        a: "O aumento da conversão de Angiotensina II em Ang 1-7, potencializando seu efeito vasodilatador e protetor cardiovascular.",
+                        b: "A diminuição da expressão da ECA1 clássica, resultando em hipotensão severa e menor inflamação.",
+                        c: "A redução da disponibilidade de ECA2 funcional, levando a um acúmulo de Angiotensina II, que é pró-inflamatória e pró-fibrótica, contribuindo para o dano pulmonar e cardiovascular.",
+                        d: "O bloqueio total da produção de Angiotensina I, colapsando o sistema renina-angiotensina e causando falência renal aguda."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. Ocorre o oposto. A ligação do vírus à ECA2 leva à sua internalização (downregulation), diminuindo sua atividade e, consequentemente, reduzindo a conversão de Ang II em Ang 1-7.",
+                        b: "Incorreto. A expressão da ECA1 não é diretamente diminuída; na verdade, a via clássica (ECA1) continua produzindo Angiotensina II, que se acumula devido à falta da contra-regulação pela ECA2.",
+                        c: "Correto. A ligação do vírus leva à internalização do complexo vírus-receptor, reduzindo a quantidade de ECA2 na superfície celular. A função da ECA2 é degradar a Angiotensina II (pró-inflamatória, vasoconstritora) em Angiotensina 1-7 (anti-inflamatória, vasodilatadora). Com menos ECA2, a Angiotensina II se acumula, exacerbando a inflamação, o dano tecidual, a vasoconstrição e a fibrose.",
+                        d: "Incorreto. A produção de Angiotensina I pela renina não é afetada. O desequilíbrio ocorre a jusante, no balanço entre Angiotensina II e Angiotensina 1-7."
+                    }
+                },
+                {
+                    id: 'q12',
+                    question: "A transição do Estágio II (fase pulmonar) para o Estágio III (fase de hiperinflamação) da COVID-19 marca uma mudança fundamental na fonte da patologia. Qual alternativa descreve corretamente essa transição e a estratégia terapêutica mais adequada para o Estágio III?",
+                    options: {
+                        a: "A patologia transita de uma resposta imune deficiente para uma replicação viral máxima; o tratamento ideal no Estágio III são antivirais em altas doses.",
+                        b: "A patologia transita do dano causado diretamente pela replicação viral para o dano causado por uma resposta inflamatória desregulada do hospedeiro; o tratamento visa controlar essa inflamação com anti-inflamatórios como a dexametasona.",
+                        c: "A transição ocorre devido ao esgotamento das células T de memória, levando a uma segunda onda de replicação viral; o tratamento envolve terapia com anticorpos monoclonais.",
+                        d: "A transição é marcada pela predominância de uma resposta Th2, com produção de IgE; o tratamento se baseia no uso de anti-histamínicos e estabilizadores de mastócitos."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. No Estágio III, a replicação viral já está em declínio. O principal problema é a resposta inflamatória do hospedeiro. Portanto, antivirais têm menor utilidade nessa fase.",
+                        b: "Correto. O gráfico e o texto mostram que a patogênese inicial é dominada pela 'fase de resposta viral'. Conforme a doença progride para formas graves (Estágio III), o dano principal é causado pela 'fase de resposta inflamatória do hospedeiro'. Nesta fase, o tratamento mais eficaz visa modular essa resposta imune exacerbada, sendo a dexametasona (um corticoide) o principal exemplo.",
+                        c: "Incorreto. O problema no Estágio III não é o esgotamento da memória e uma nova onda viral, mas sim uma resposta efetora primária descontrolada e hiperinflamatória.",
+                        d: "Incorreto. A resposta imune na COVID-19 grave é predominantemente um perfil Th1/Th17 desregulado, não Th2. O uso de anti-histamínicos não é a base do tratamento."
+                    }
+                },
+                {
+                    id: 'q13',
+                    question: "Um dos mecanismos centrais na patogênese dos casos graves de COVID-19 é a falha do sistema imune inato em controlar a replicação viral inicial. O SARS-CoV-2 possui estratégias para evadir essa primeira linha de defesa. Qual dos mecanismos a seguir é o mais crucial para essa 'replicação silenciosa' inicial?",
+                    options: {
+                        a: "A indução de uma produção maciça e precoce de Interferons do tipo I (IFN-I), que leva à exaustão das células NK.",
+                        b: "O bloqueio das vias de sinalização intracelular (como RIG-I/MDA5) que levam à produção de IFN-I, retardando a resposta antiviral e a ativação de células NK.",
+                        c: "A ativação excessiva do inflamassoma NLRP3 desde o início da infecção, causando piroptose imediata e eliminando o vírus antes da chegada da imunidade adaptativa.",
+                        d: "Uma mutação na proteína Spike que a impede de ser reconhecida por receptores de reconhecimento de padrão (PRRs), tornando o vírus completamente invisível para a imunidade inata."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. O problema nos casos graves é justamente o oposto: uma produção atrasada e deficiente de IFN-I no início da infecção, o que permite a replicação viral.",
+                        b: "Correto. O texto detalha que o SARS-CoV-2 produz proteínas (NSP1, ORF6, ORF9b) que interferem ativamente nas vias de sinalização que detectam o RNA viral e ativam a produção de Interferons do tipo I. Esse bloqueio ou atraso na resposta de IFN-I permite que o vírus se replique sem o controle inicial da imunidade inata, levando a uma carga viral alta que, posteriormente, desencadeia uma resposta inflamatória tardia e exagerada.",
+                        c: "Incorreto. A ativação do inflamassoma ocorre, mas a falha inicial está na via do interferon, que é a principal defesa antiviral da célula.",
+                        d: "Incorreto. A proteína Spike e o RNA viral são, sim, reconhecidos por PRRs. A estratégia de evasão do vírus não é ser invisível, mas sim sabotar a sinalização intracelular após o reconhecimento."
+                    }
+                },
+                {
+                    id: 'q14',
+                    question: "Em um desfecho desfavorável da COVID-19, a 'tempestade de citocinas' é um evento central. Ela é caracterizada por uma produção exagerada de mediadores inflamatórios. Qual das seguintes opções descreve corretamente os componentes e as consequências dessa tempestade?",
+                    options: {
+                        a: "Predominância de citocinas anti-inflamatórias como IL-10 e TGF-β, levando a uma imunossupressão profunda e infecções secundárias.",
+                        b: "Produção maciça de IL-6, TNF-α e IFN-γ, que causa aumento da permeabilidade vascular, edema alveolar, inflamação sistêmica e lesão multiorgânica.",
+                        c: "Liberação exclusiva de histamina por mastócitos, resultando em broncoespasmo severo, mas sem envolvimento de outros órgãos.",
+                        d: "Ativação de uma resposta Th2 exacerbada, com altos níveis de IL-4 e IL-5, levando a um quadro de fibrose pulmonar imediata sem fase inflamatória aguda."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. Embora a IL-10 possa estar elevada como uma tentativa de contra-regulação, a tempestade é definida pela predominância esmagadora de citocinas pró-inflamatórias.",
+                        b: "Correto. A 'tempestade de citocinas' é um estado de hiperinflamação sistêmica caracterizado pela produção descontrolada de citocinas pró-inflamatórias, como IL-6, TNF-α e IFN-γ. Essas moléculas causam dano endotelial, aumento da permeabilidade vascular (levando à SARA), ativação da coagulação e disfunção de múltiplos órgãos, sendo a principal causa de morte nos casos graves.",
+                        c: "Incorreto. Mastócitos podem participar, mas a tempestade envolve uma gama muito mais ampla de células (macrófagos, monócitos, linfócitos T) e mediadores, não sendo exclusiva de histamina.",
+                        d: "Incorreto. A resposta na COVID-19 grave é um perfil Th1/Th17 desregulado. A fibrose pulmonar é uma consequência tardia da inflamação aguda e do dano tecidual, não um evento imediato mediado por Th2."
+                    }
+                },
+                {
+                    id: 'q15',
+                    question: "A dinâmica da produção de anticorpos durante a infecção por SARS-CoV-2 segue um padrão temporal específico. De acordo com o gráfico apresentado, qual a sequência correta de aparecimento e a função predominante da IgG?",
+                    options: {
+                        a: "IgM surge tardiamente (após 1 mês), IgA é a primeira a aparecer, e IgG tem uma função antiviral potente, mas de curta duração (menos de 3 meses).",
+                        b: "IgG, IgM e IgA surgem simultaneamente no 5º dia; a IgG é a menos duradoura de todas.",
+                        c: "A IgM aparece precocemente (7-14 dias), seguida pela IgA, e depois pela IgG, que se torna o principal anticorpo, persistindo por meses e sendo fundamental para a proteção a longo prazo e memória imunológica.",
+                        d: "Apenas a IgA é produzida em mucosas, enquanto IgM e IgG são restritas à circulação e não têm função neutralizante contra o vírus."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. A IgM é o anticorpo de fase aguda, surgindo precocemente. A IgG é o anticorpo de longa duração.",
+                        b: "Incorreto. Há uma sequência de aparecimento, não são simultâneos. A IgG é a mais duradoura.",
+                        c: "Correto. O gráfico ilustra a soroconversão clássica: a IgM é a primeira a aparecer, indicando infecção aguda. Em seguida surgem a IgA (importante em mucosas) e a IgG. A IgG se torna dominante, seus níveis persistem por muitos meses e ela é o principal isótipo associado à memória imunológica e à proteção de longo prazo.",
+                        d: "Incorreto. Tanto a IgM quanto a IgG podem ter potente função neutralizante, e ambas são encontradas na circulação. A IgA é predominante nas mucosas, mas não exclusiva."
+                    }
+                },
+                // Bloco 4: Genética e Variabilidade de Resposta à COVID-19
+                {
+                    id: 'q16',
+                    question: "O cenário clínico de João, 25 anos, saudável, que evoluiu para COVID-19 grave, contrasta com o de Maria, 75 anos, com comorbidades, que teve um quadro leve. A explicação mais plausível para a evolução grave de João, com base nas hipóteses genéticas apresentadas, seria uma variante com perda de função em um gene crucial para a resposta antiviral inicial. Qual gene se encaixa melhor nessa descrição?",
+                    options: {
+                        a: "Gene da ECA2, com uma variante que aumenta sua expressão, facilitando a entrada viral, mas que não explica a falha na resposta imune.",
+                        b: "Gene do HLA, que, embora importante para a memória, não explica a falha na resposta inata precoce.",
+                        c: "Gene do TLR7, que reconhece o RNA viral e dispara a produção de interferon tipo I. Uma deficiência nele compromete a resposta inata e está associada a casos graves em homens jovens.",
+                        d: "Gene da IL-10, onde uma variante de ganho de função levaria a uma supressão da inflamação, o que contradiz o quadro de hiperinflamação."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. Variantes na ECA2 podem influenciar a suscetibilidade, mas não explicam uma falha catastrófica da resposta imune que leva à doença grave em um jovem saudável.",
+                        b: "Incorreto. O HLA está mais ligado à qualidade da resposta adaptativa (apresentação de antígenos) e à memória, não sendo o principal fator na falha da resposta inata inicial.",
+                        c: "Correto. O texto destaca especificamente o TLR7 como um exemplo de gene cuja deficiência pode levar a formas graves de COVID-19 em pacientes jovens e sem comorbidades. Como o TLR7 é essencial para a detecção de vírus de RNA e para a produção inicial de interferon, sua falha permite a replicação viral descontrolada desde o início.",
+                        d: "Incorreto. Uma maior produção de IL-10 (anti-inflamatória) levaria a um quadro de menor, e não maior, inflamação, o que não condiz com a COVID-19 grave."
+                    }
+                },
+                {
+                    id: 'q17',
+                    question: "O documento aponta que o gene TLR7 está localizado no cromossomo X (locus Xp22.2). Essa informação tem uma implicação epidemiológica importante para a COVID-19 grave. Qual a consequência direta desse fato?",
+                    options: {
+                        a: "Mulheres são mais suscetíveis a formas graves, pois possuem duas cópias do cromossomo X, aumentando a chance de herdar uma variante defeituosa.",
+                        b: "A gravidade da doença se torna independente do sexo, pois a expressão do TLR7 é regulada por mecanismos epigenéticos idênticos em homens e mulheres.",
+                        c: "Homens são mais vulneráveis a mutações de perda de função no TLR7, pois, por terem apenas uma cópia do cromossomo X, não possuem um segundo alelo funcional para compensar o defeito.",
+                        d: "A expressão do TLR7 é exclusiva de células do sistema reprodutor masculino, explicando por que a doença afeta mais os homens."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. Ter duas cópias do cromossomo X é, na verdade, uma vantagem. Se um alelo for defeituoso, o outro alelo no segundo cromossomo X pode ser funcional e compensar o defeito (embora a inativação do X possa complicar isso, a vantagem geral permanece).",
+                        b: "Incorreto. A localização no cromossomo X torna a hereditariedade e o risco diretamente dependentes do sexo.",
+                        c: "Correto. Este é um princípio clássico da genética ligada ao X. Homens são hemizigotos para os genes do cromossomo X. Se eles herdam um alelo com perda de função para o TLR7, não há outra cópia para mascarar o efeito, levando à manifestação da deficiência imunológica. Isso ajuda a explicar a maior incidência de COVID-19 grave em homens.",
+                        d: "Incorreto. O TLR7 é expresso em várias células do sistema imune, como células dendríticas plasmocitoides e linfócitos B, não sendo exclusivo do sistema reprodutor."
+                    }
+                },
+                {
+                    id: 'q18',
+                    question: "O conhecimento do perfil genético de um paciente, como a presença de variantes nos genes da via do interferon tipo I (TLR7, IRF7, IFNAR1/2), pode impactar diretamente as decisões clínicas. Para um paciente com uma deficiência conhecida nessa via, qual seria a estratégia terapêutica mais lógica e precoce?",
+                    options: {
+                        a: "Iniciar imediatamente com altas doses de corticosteroides para prevenir a tempestade de citocinas, mesmo na fase inicial.",
+                        b: "Administrar terapia antiviral (ex: Nirmatrelvir/ritonavir) o mais cedo possível, pois sua defesa antiviral intrínseca é defeituosa e não controlará a replicação viral.",
+                        c: "Priorizar a terapia com anticorpos monoclonais anti-IL-6, já que se espera uma produção exacerbada desta citocina desde o primeiro dia.",
+                        d: "Adotar uma conduta expectante, pois variantes genéticas não se correlacionam com a necessidade de intervenção terapêutica."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. O uso de corticosteroides na fase inicial (de replicação viral) é deletério, pois suprime a resposta imune que ainda tenta combater o vírus. Eles são indicados apenas na fase de hiperinflamação.",
+                        b: "Correto. Se a defesa antiviral inata do paciente é geneticamente deficiente (via do interferon), ele não conseguirá controlar a replicação viral inicial. A intervenção mais lógica é fornecer ajuda externa para combater o vírus diretamente, através de um antiviral, o mais rápido possível para diminuir a carga viral antes que ela desencadeie a fase hiperinflamatória.",
+                        c: "Incorreto. A terapia anti-IL-6 é para a fase de hiperinflamação, não para a fase inicial. A produção de IL-6 ainda não está no pico nos primeiros dias.",
+                        d: "Incorreto. O conceito de medicina de precisão é justamente usar o conhecimento genético para intervir. Adotar uma conduta expectante em um paciente de alto risco conhecido seria uma má prática."
+                    }
+                },
+                {
+                    id: 'q19',
+                    question: "A farmacogenética é citada como um campo promissor para o manejo da COVID-19. Imagine um paciente com uma variante genética que causa superexpressão do receptor de IL-6 (IL-6R). Qual terapia direcionada, mencionada no texto, seria particularmente benéfica para este paciente caso ele evolua para a fase de hiperinflamação?",
+                    options: {
+                        a: "Heparina, para tratar os eventos de coagulação associados à ativação de macrófagos.",
+                        b: "Paxlovid, um antiviral que atua na replicação viral e não na via da IL-6.",
+                        c: "Tocilizumabe, um anticorpo monoclonal que bloqueia o receptor de IL-6, controlando a inflamação exacerbada.",
+                        d: "Interferon tipo I recombinante, para compensar a produção deficiente."
+                    },
+                    correct: "c",
+                    feedback: {
+                        a: "Incorreto. A heparina trata uma consequência da inflamação (coagulação), mas não age na causa da sinalização exacerbada de IL-6.",
+                        b: "Incorreto. O Paxlovid é um antiviral para a fase inicial, não uma terapia anti-inflamatória para a fase tardia.",
+                        c: "Correto. O Tocilizumabe é um anticorpo monoclonal que se liga e bloqueia especificamente o receptor de IL-6 (IL-6R). Em um paciente com uma predisposição genética para uma sinalização mais intensa através dessa via, o Tocilizumabe seria uma terapia de precisão ideal para conter a hiperinflamação.",
+                        d: "Incorreto. Administrar interferon seria para corrigir uma deficiência em sua produção, não para tratar uma superexpressão da via da IL-6."
+                    }
+                },
+                {
+                    id: 'q20',
+                    question: "Se um sistema de saúde tivesse recursos para testar apenas um gene para prever o risco de COVID-19 grave em indivíduos jovens e sem comorbidades, com o objetivo de orientar monitoramento e terapia precoce, o documento sugere que a escolha mais justificada seria o TLR7. Por quê?",
+                    options: {
+                        a: "Porque o TLR7 controla a entrada viral, e seu bloqueio com fármacos é a terapia mais eficaz.",
+                        b: "Porque a sua deficiência tem um efeito direto, forte e clinicamente relevante na falha da resposta antiviral precoce, explicando casos graves inesperados e justificando intervenções como vacinação prioritária e uso rápido de antivirais.",
+                        c: "Porque variantes no TLR7 são as mais comuns na população geral, tornando o teste custo-efetivo.",
+                        d: "Porque o TLR7 é o único gene que influencia a memória imunológica pós-vacinal, sendo essencial para decisões de reforço."
+                    },
+                    correct: "b",
+                    feedback: {
+                        a: "Incorreto. O TLR7 não controla a entrada viral (isso é feito pela ECA2), mas sim o reconhecimento do RNA viral dentro da célula.",
+                        b: "Correto. A justificativa para escolher o TLR7 é seu alto impacto clínico. Uma mutação nele tem um efeito forte e direto na falha da primeira linha de defesa antiviral. Identificar isso em um paciente permite tomar ações preventivas e terapêuticas claras e eficazes (monitoramento, vacinação, antivirais precoces), tornando-o um marcador genético de grande utilidade clínica para estratificação de risco.",
+                        c: "Incorreto. Mutações com perda de função no TLR7 são raras, não comuns. A escolha se baseia na gravidade do efeito, não na frequência da variante.",
+                        d: "Incorreto. Muitos genes, como os do complexo HLA, influenciam a memória imunológica. O papel primário e mais crítico do TLR7 neste contexto é na resposta imune inata precoce à infecção."
+                    }
+                }
+            ];
+
+            const quizContainer = document.getElementById('quiz-container');
+
+            quizData.forEach((qData, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'bg-white rounded-lg shadow-md p-6 mb-6 question-card';
+                questionCard.id = qData.id;
+
+                let optionsHTML = '';
+                for (const key in qData.options) {
+                    optionsHTML += `
+                        <label class="flex items-start p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition cursor-pointer">
+                            <input type="radio" name="${qData.id}" value="${key}" class="mt-1 mr-3 flex-shrink-0">
+                            <span class="flex-grow"><b class="uppercase">${key})</b> ${qData.options[key]}</span>
+                        </label>
+                    `;
+                }
+
+                let feedbackHTML = '<h3 class="text-lg font-bold mb-3 text-gray-900">Comentário das Alternativas:</h3>';
+                for (const key in qData.feedback) {
+                     const isCorrect = key === qData.correct;
+                     feedbackHTML += `
+                        <div class="mb-3">
+                            <p class="feedback-title ${isCorrect ? 'feedback-correct' : 'feedback-incorrect'}">Alternativa ${key.toUpperCase()}: ${isCorrect ? 'Correta' : 'Incorreta'}</p>
+                            <p class="text-gray-600 text-sm">${qData.feedback[key]}</p>
+                        </div>
+                     `;
+                }
+
+                questionCard.innerHTML = `
+                    <h2 class="text-xl font-semibold text-gray-800 mb-1">Questão ${index + 1}</h2>
+                    <p class="text-gray-700 mb-4">${qData.question}</p>
+                    <div class="space-y-3 options-container">${optionsHTML}</div>
+                    <button class="mt-4 px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors duration-200 check-btn">Verificar Resposta</button>
+                    <div class="mt-4 p-4 rounded-lg bg-gray-50 border border-gray-200 feedback" style="display: none;">${feedbackHTML}</div>
+                `;
+                quizContainer.appendChild(questionCard);
+            });
+
+            document.querySelectorAll('.check-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const card = this.closest('.question-card');
+                    const questionId = card.id;
+                    const selectedOption = card.querySelector(`input[name="${questionId}"]:checked`);
+                    
+                    if (!selectedOption) {
+                        alert('Por favor, selecione uma alternativa.');
+                        return;
+                    }
+
+                    const qData = quizData.find(q => q.id === questionId);
+                    const isCorrect = selectedOption.value === qData.correct;
+
+                    // Desabilitar todas as opções
+                    card.querySelectorAll('input[type="radio"]').forEach(input => {
+                        input.disabled = true;
+                    });
+                    
+                    // Marcar a resposta correta e a selecionada
+                    card.querySelectorAll('.options-container label').forEach(label => {
+                        const input = label.querySelector('input');
+                        if (input.value === qData.correct) {
+                            label.classList.add('correct');
+                        }
+                        if (input.checked && !isCorrect) {
+                            label.classList.add('incorrect');
+                        }
+                        label.style.cursor = 'default';
+                    });
+
+                    // Mostrar feedback
+                    const feedbackDiv = card.querySelector('.feedback');
+                    feedbackDiv.style.display = 'block';
+
+                    // Esconder o botão
+                    this.style.display = 'none';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
